@@ -18,7 +18,7 @@ module "tags" {
 
 module "rg" {
   source  = "libre-devops/rg/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_groups = [{ name = local.rg_name, location = local.location, tags = module.tags.tags }]
 }
@@ -27,7 +27,7 @@ module "rg" {
 # is a plain one.
 module "network" {
   source  = "libre-devops/network/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location
@@ -51,7 +51,7 @@ module "network" {
 # The PLS fronts a STANDARD internal load balancer.
 module "private_lb" {
   source  = "libre-devops/private-lb/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids[local.rg_name]
   location          = local.location

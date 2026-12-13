@@ -44,5 +44,5 @@ tenants if you let them. The module holds the sharp edges:
   (`is_private_link_service = true` on the private-endpoint module, which has no subresource
   names for a PLS), auto-approved, applied and destroyed live.
 
-Consumer-side composition uses the private-endpoint module 4.1.0 or later, where PLS targets
-are first-class.
+Consumer-side composition uses the private-endpoint module 5.0.0 or later on azurerm 5 (PLS
+targets are first-class there since 4.1.0).

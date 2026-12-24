@@ -46,3 +46,20 @@ tenants if you let them. The module holds the sharp edges:
 
 Consumer-side composition uses the private-endpoint module 5.0.0 or later on azurerm 5 (PLS
 targets are first-class there since 4.1.0).
+
+## Terraform policy
+
+[`policies`](./policies) holds [Terraform policies](https://developer.hashicorp.com/terraform/policy) for
+the resources this module manages. In an HCP Terraform or Terraform Enterprise policy set they check
+every plan, whichever module or resource block a resource comes from.
+
+| Policy | Resource | What it asks for |
+|--------|----------|------------------|
+| `not_visible_to_everyone` | `azurerm_private_link_service` | List the consumers' subscription ids in `visibility_subscription_ids` and not *, so that a leaked alias is not enough to request a connection. Ignore this if the service is meant for the public. |
+
+They warn and never stop a run, and the module works the same without them. To use them, copy the
+folder at a release tag into the repository behind your policy set, and raise `enforcement_level` on
+the ones that should stop a run. They need Terraform 1.17 or later. `just policy` checks them with
+[`tfpolicy`](https://developer.hashicorp.com/terraform/policy/install), and the
+[Terraform policy standards](https://libredevops.org/docs/documents/terraform-policy-standards) say how
+they are written.
